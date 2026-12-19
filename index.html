@@ -52,8 +52,40 @@
       font-size: 1.25rem;
       margin-bottom: 0.75rem;
     }
-    ul { padding-left: 1.2rem; color: var(--text); }
+    h3 {
+      color: #fff;
+      font-size: 1.02rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+    p { margin-bottom: 0.6rem; }
+    ul { padding-left: 1.2rem; color: var(--text); margin-bottom: 0.6rem; }
     li { margin-bottom: 0.4rem; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: rgba(245, 179, 1, 0.08);
+      color: var(--accent);
+      font-weight: 600;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
@@ -82,14 +114,103 @@
     </section>
 
     <section id="gizlilik">
-      <h2>Gizlilik Politikası Özeti</h2>
+      <h2>Gizlilik Politikası</h2>
+      <p class="meta">
+        Yürürlük tarihi: 19 Aralık 2026 · Android ve iOS paket adı: <code>com.gcfeyazilim.garajinpatronu</code>
+      </p>
+      <p>
+        <strong>Garajın Patronu</strong>'nda hesap açılmaz; adınızı, e-postanızı ya da telefon
+        numaranızı istemeyiz. Oyun kaydınız yalnızca cihazınızda durur. Oyun reklam gösterir ve
+        uygulama içi satın alma sunar; bu hizmetleri Google (ve iOS'ta Apple) sağlar ve kendi
+        kurallarına göre bazı cihaz verilerini işler.
+      </p>
+
+      <h3>1. Kim sorumlu</h3>
+      <p>
+        Garajın Patronu'nun geliştiricisi ve veri sorumlusu <strong>Cihan Menevşe (CGFE Studio)</strong>'dur
+        (Türkiye). Bu politikayla ilgili her soru için:
+        <a href="mailto:cgfedev@gmail.com">cgfedev@gmail.com</a>.
+      </p>
+
+      <h3>2. Bizim topladığımız veri</h3>
+      <p>Geliştirici olarak sizden kişisel veri toplamıyoruz ve kendi sunucumuzda veri tutmuyoruz.</p>
       <ul>
-        <li><strong>Oyun Kayıtları:</strong> İlerleme verileriniz yerel olarak cihazınızda saklanır.</li>
-        <li><strong>Reklam ve Analitik:</strong> İsteğe bağlı ödüllü reklamlar ve çökme raporlaması için üçüncü taraf SDK'lar (ör. Google AdMob) kullanılabilir; kullanıcı izin tercihleri (UMP/ATT) uygulama içi ayarlardan yönetilebilir.</li>
-        <li><strong>Uygulama İçi Satın Alımlar:</strong> Tüm ödemeler doğrudan Google Play / App Store altyapısı üzerinden güvenle işlenir.</li>
+        <li><strong>Oyun kaydı:</strong> Firma adınız, kasanız, itibar puanınız, araçlarınız, şubeleriniz, personeliniz ve ayarlarınız yalnızca cihazınızın yerel belleğinde saklanır. Bize ya da başka bir sunucuya gönderilmez.</li>
+        <li><strong>Hesap:</strong> Oyunda kayıt, giriş ya da kullanıcı profili yoktur.</li>
+        <li><strong>İzinler:</strong> Oyun; internet erişimi ve ağ durumu (reklam ve satın alma için), titreşim, Google Play faturalandırma ve reklam kimliği izinlerini kullanır; reklam kitaplığı ayrıca arka plan işleri için sistem izinleri (uyanık tutma, ön plan hizmeti) bildirir. Konum, kamera, mikrofon, rehber ve dosya erişimi istenmez.</li>
+        <li><strong>iOS'ta izleme izni:</strong> Oyun ilk açılışta bir kez "İzleme izni" (App Tracking Transparency) sorar. İzin vermezseniz reklam kimliği (IDFA) paylaşılmaz ve reklamlar kişiselleştirilmeden gösterilir; oyun aynı şekilde çalışır.</li>
+        <li><strong>Bildirim izni:</strong> Oyun, ilk araç tamiriniz veya ilk müşteri işiniz başlatıldıktan sonra bir kez bildirim izni sorabilir. Bildirimler cihazın kendisinde üretilir (tamir tamamlandı, araç teslimata hazır gibi hatırlatmalar); sunucu yoktur ve bu amaçla cihazdan dışarı veri çıkmaz. Bildirimleri oyun içinde <strong>Ayarlar → Bildirimler</strong> satırından ya da cihaz ayarlarından kapatabilirsiniz.</li>
       </ul>
-      <p style="margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem;">
-        Son güncelleme: Aralık 2026
+
+      <h3>3. Üçüncü tarafların işlediği veri</h3>
+      <p>Oyunun içindeki Google ve Apple hizmetleri, kendi adlarına veri işler:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hizmet</th>
+              <th>Ne için</th>
+              <th>İşlenebilen veri</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google AdMob</strong></td>
+              <td>Ödüllü ve geçiş reklamlarını göstermek, reklam sahteciliğini önlemek, reklam ölçümü. Zorunlu olduğu bölgelerde (AEA, Birleşik Krallık, İsviçre) ilk açılışta rıza/onay formu gösterilir; seçim sonradan oyun içinde <strong>Ayarlar → Reklam Tercihlerini Yönet</strong> ile değiştirilebilir.</td>
+              <td>Reklam kimliği, cihaz ve uygulama bilgileri, IP adresi (yaklaşık konum çıkarımı için), reklam görüntüleme ve tıklama bilgileri</td>
+            </tr>
+            <tr>
+              <td><strong>Google Play Faturalandırma</strong></td>
+              <td>Android'de uygulama içi satın almaları işlemek</td>
+              <td>Satın alma kaydı. Ödeme bilgileriniz Google'da kalır; bize yalnızca hangi ürünün alındığı bildirilir</td>
+            </tr>
+            <tr>
+              <td><strong>Apple App Store (Uygulama İçi Satın Alma)</strong></td>
+              <td>iOS'ta uygulama içi satın almaları işlemek</td>
+              <td>Ödemeyi Apple işler. Bize yalnızca satın almanın tamamlandığı bildirilir; kart bilgileriniz bize ulaşmaz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--muted);">
+        Google'ın bu verileri nasıl kullandığı hakkında detaylı bilgi için
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a> ve
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google'ın iş ortağı uygulamalardan gelen verileri kullanma biçimi</a>
+        sayfalarını inceleyebilirsiniz.
+      </p>
+
+      <h3>4. Reklam tercihleriniz</h3>
+      <ul>
+        <li><strong>Android'de:</strong> Ayarlar → Google → Reklamlar bölümünden reklam kimliğinizi sıfırlayabilir ya da silebilirsiniz. Kimlik silinirse reklamlar kişiselleştirilmeden gösterilir.</li>
+        <li><strong>iOS'ta:</strong> İzleme iznini Ayarlar → Gizlilik ve Güvenlik → İzleme bölümünden değiştirebilirsiniz; reklam tercihleri için Ayarlar → Gizlilik ve Güvenlik → Apple Reklamları bölümünü kullanabilirsiniz.</li>
+        <li>Oyundaki <strong>"Reklamsız Oyun"</strong> ürünü geçiş reklamlarını kalıcı olarak kapatır. Ödüllü reklamlar yalnızca siz izlemeyi seçtiğinizde açılır.</li>
+      </ul>
+
+      <h3>5. Saklama ve silme</h3>
+      <p>
+        Oyun kaydı cihazınızda durduğu için silmek sizin elinizdedir: uygulamayı kaldırdığınızda ya
+        da Android ayarlarından uygulama verilerini temizlediğinizde kayıt tamamen silinir. iOS'ta da
+        uygulamayı silmek kaydı cihazdan kaldırır. Bizde tutulan bir kopya yoktur. Google'ın işlediği
+        veriler için Google hesabınızdaki araçları kullanabilirsiniz.
+      </p>
+
+      <h3>6. Çocuklar</h3>
+      <p>
+        Garajın Patronu 13 yaşından küçük çocuklara yönelik değildir ve bilerek çocuklardan kişisel
+        veri toplamaz.
+      </p>
+
+      <h3>7. Haklarınız</h3>
+      <p>
+        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, hakkınızda veri işlenip
+        işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme haklarınız vardır. Talebinizi
+        yukarıdaki e-posta adresine gönderebilirsiniz.
+      </p>
+
+      <h3>8. Değişiklikler</h3>
+      <p>
+        Oyuna yeni bir özellik ya da hizmet eklenir ve işlenen veriler değişirse bu sayfa
+        güncellenir; yürürlük tarihi en üstte yazar.
       </p>
     </section>
 
